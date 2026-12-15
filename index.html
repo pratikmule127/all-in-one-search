@@ -2,16 +2,16 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head>
 <body>
-<title>Search everywhere</title>
+<title>All in One Search</title>
 <meta name="claude:search" content="Multi search launcher. Type a name or query once and open it across countries, search engines, AI chat tools and social sites, with an on/off switch for each.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
 /* layout: search console on top, four switchable lanes in a responsive grid */
-:root{--bg:#f3f6f6;--card:#fff;--fg:#10262b;--mute:#557077;--line:#d3dfe1;--accent:#0b7a75;--on:#fff;--warn:#8a5a00;
+:root{--bg2:#e9e4fb;--bg:#e4f3fb;--card:#fff;--fg:#10262b;--mute:#557077;--line:#d3dfe1;--accent:#0b7a75;--on:#fff;--warn:#8a5a00;
 --display:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--card:#122225;--fg:#e4f0f1;--mute:#93adb2;--line:#24393d;--accent:#3cc4bc;--on:#052a28;--warn:#e5b65c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1719;--card:#122225;--fg:#e4f0f1;--mute:#93adb2;--line:#24393d;--accent:#3cc4bc;--on:#052a28;--warn:#e5b65c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1424;--bg2:#1a1230;--card:#122225;--fg:#e4f0f1;--mute:#93adb2;--line:#24393d;--accent:#3cc4bc;--on:#052a28;--warn:#e5b65c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1424;--bg2:#1a1230;--card:#122225;--fg:#e4f0f1;--mute:#93adb2;--line:#24393d;--accent:#3cc4bc;--on:#052a28;--warn:#e5b65c;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
 main{max-width:1040px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -51,9 +51,25 @@ li button{padding:0 7px;font-size:12px}
 .find{width:100%;font:inherit;padding:7px;margin-top:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
 ul.long{max-height:380px;overflow-y:auto}
 [hidden]{display:none!important}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed,var(--bg)}
+.hero{background:linear-gradient(120deg,#1e2a78,#0f6e8c 55%,#0b7a5c);color:#fff;border-radius:20px;padding:30px 16px 20px;box-shadow:0 12px 30px rgba(20,40,110,.25)}
+.hero h1{text-wrap:balance}.hero .mute{color:#e3f2ff}
+.hero input[type=text]{background:#fff;color:#10202e;border-color:#fff}
+.hero select{background:#fff;color:#10202e;border-color:#fff}
+.hero button.primary{background:#ffc43d;border-color:#ffc43d;color:#2a1c00}
+.hero input[type=checkbox]{accent-color:#ffc43d}
+.hero #tr{color:#ffe08a!important}
+.hero :focus-visible{outline-color:#ffc43d}
+.grid section{border-top:5px solid var(--c);--accent:var(--c)}
+.grid section h2{color:var(--c)}
+.grid section:nth-of-type(4n+1){--c:#1769c2}.grid section:nth-of-type(4n+2){--c:#0b7d5a}
+.grid section:nth-of-type(4n+3){--c:#8a46c4}.grid section:nth-of-type(4n){--c:#c2411c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .grid section:nth-of-type(4n+1){--c:#6cb4ff}:root:not([data-theme="light"]) .grid section:nth-of-type(4n+2){--c:#4fd6a4}:root:not([data-theme="light"]) .grid section:nth-of-type(4n+3){--c:#c796f5}:root:not([data-theme="light"]) .grid section:nth-of-type(4n){--c:#ff9470}}
+:root[data-theme="dark"] .grid section:nth-of-type(4n+1){--c:#6cb4ff}:root[data-theme="dark"] .grid section:nth-of-type(4n+2){--c:#4fd6a4}:root[data-theme="dark"] .grid section:nth-of-type(4n+3){--c:#c796f5}:root[data-theme="dark"] .grid section:nth-of-type(4n){--c:#ff9470}
 </style>
 <main>
-<h1>Search</h1>
+<div class="hero">
+<h1>All in One Search</h1>
 <p class="mute">Type once. Open it across countries, search engines, AI tools and social sites.</p>
 <form id="f">
   <input type="text" id="q" placeholder="Search anything" aria-label="Search" autocomplete="off">
@@ -68,6 +84,7 @@ ul.long{max-height:380px;overflow-y:auto}
   <label for="lang">Language:</label><select id="lang"><option value="">Any language</option></select>
   <a id="tr" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Translate my words ↗</a>
 </div>
+</div>
 <progress id="bar" max="100" value="0" hidden></progress>
 <div id="msg" role="status"></div>
 <details class="panel"><summary>Add more (site, backup)</summary>
@@ -78,7 +95,7 @@ ul.long{max-height:380px;overflow-y:auto}
 </details>
 <p class="mute" style="text-align:center;margin-bottom:14px">Country results also depend on your internet location. For a true view from another country, use a VPN.</p>
 <div class="grid" id="grid"></div>
-<footer class="mute" style="text-align:center;margin-top:28px">Changes reset when you refresh. This site does not save what you type.<br>Created by Pratik</footer>
+<footer class="mute" style="text-align:center;margin-top:28px">Changes reset when you refresh. This site does not save what you type.<br>Created by <strong style="color:var(--fg);font-weight:700">Pratik</strong></footer>
 </main>
 <script>
 const g=(cc,hl)=>(q,only,lang)=>`https://www.google.com/search?q=${q}&gl=${cc}&hl=${lang||hl}&pws=0`+(lang?`&lr=lang_${lang}`:'')+(only?`&cr=country${cc.toUpperCase()}`:'');
